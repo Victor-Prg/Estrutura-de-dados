@@ -8,7 +8,6 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { StackItem } from "@/lib/types";
 import { useConsole } from "@/lib/console-context";
-import { formatBrazilianNumber } from "@/lib/utils";
 
 interface StackVisualizerProps {
   items: StackItem[];
@@ -77,7 +76,7 @@ export function StackVisualizer({ items, setItems }: StackVisualizerProps) {
           <Input
             placeholder="Digite um valor..."
             value={inputValue}
-            onChange={(e) => setInputValue(formatBrazilianNumber(e.target.value))}
+            onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && push()}
             className="bg-background/50"
           />
@@ -90,7 +89,7 @@ export function StackVisualizer({ items, setItems }: StackVisualizerProps) {
         <div className="flex gap-2">
           <Button onClick={pop} variant="outline" className="flex-1 border-stack/30 hover:bg-stack/10">
             <Minus className="mr-1 h-4 w-4" />
-          Remover
+            Pop
           </Button>
           <Button onClick={clear} variant="outline" className="border-destructive/30 hover:bg-destructive/10">
             <Trash2 className="mr-1 h-4 w-4" />

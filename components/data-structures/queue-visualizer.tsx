@@ -8,7 +8,6 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { QueueItem } from "@/lib/types";
 import { useConsole } from "@/lib/console-context";
-import { formatBrazilianNumber } from "@/lib/utils";
 
 interface QueueVisualizerProps {
   items: QueueItem[];
@@ -77,7 +76,7 @@ export function QueueVisualizer({ items, setItems }: QueueVisualizerProps) {
           <Input
             placeholder="Digite um valor..."
             value={inputValue}
-            onChange={(e) => setInputValue(formatBrazilianNumber(e.target.value))}
+            onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && enqueue()}
             className="bg-background/50"
           />
@@ -90,7 +89,7 @@ export function QueueVisualizer({ items, setItems }: QueueVisualizerProps) {
         <div className="flex gap-2">
           <Button onClick={dequeue} variant="outline" className="flex-1 border-queue/30 hover:bg-queue/10">
             <Minus className="mr-1 h-4 w-4" />
-            Remover
+            Dequeue
           </Button>
           <Button onClick={clear} variant="outline" className="border-destructive/30 hover:bg-destructive/10">
             <Trash2 className="mr-1 h-4 w-4" />

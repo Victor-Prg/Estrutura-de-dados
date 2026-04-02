@@ -8,7 +8,6 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { SetData, SetOperation } from "@/lib/types";
 import { useConsole } from "@/lib/console-context";
-import { formatBrazilianNumber } from "@/lib/utils";
 
 interface SetVisualizerProps {
   sets: SetData;
@@ -129,13 +128,13 @@ export function SetVisualizer({ sets, setSets }: SetVisualizerProps) {
             </div>
             <div className="flex gap-2">
               <Input
-                placeholder="Valor para A..."
+                placeholder="Adicionar ao A..."
                 value={inputA}
-                onChange={(e) => setInputA(formatBrazilianNumber(e.target.value))}
+                onChange={(e) => setInputA(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addToSetA()}
                 className="bg-background/50"
               />
-              <Button onClick={addToSetA} size="icon" className="bg-set hover:bg-set/80 text-set-foreground">
+              <Button onClick={addToSetA} size="icon" className="bg-chart-1 hover:bg-chart-1/80">
                 <Plus className="h-4 w-4" />
               </Button>
               <Button onClick={() => clearSet("A")} size="icon" variant="outline" className="border-destructive/30 hover:bg-destructive/10">
@@ -152,13 +151,13 @@ export function SetVisualizer({ sets, setSets }: SetVisualizerProps) {
             </div>
             <div className="flex gap-2">
               <Input
-                placeholder="Valor para B..."
+                placeholder="Adicionar ao B..."
                 value={inputB}
-                onChange={(e) => setInputB(formatBrazilianNumber(e.target.value))}
+                onChange={(e) => setInputB(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addToSetB()}
                 className="bg-background/50"
               />
-              <Button onClick={addToSetB} size="icon" className="bg-set hover:bg-set/80 text-set-foreground">
+              <Button onClick={addToSetB} size="icon" className="bg-chart-2 hover:bg-chart-2/80">
                 <Plus className="h-4 w-4" />
               </Button>
               <Button onClick={() => clearSet("B")} size="icon" variant="outline" className="border-destructive/30 hover:bg-destructive/10">

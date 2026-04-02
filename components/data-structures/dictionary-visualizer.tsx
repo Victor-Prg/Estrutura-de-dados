@@ -8,7 +8,6 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { DictionaryEntry } from "@/lib/types";
 import { useConsole } from "@/lib/console-context";
-import { formatBrazilianNumber } from "@/lib/utils";
 
 interface DictionaryVisualizerProps {
   items: DictionaryEntry[];
@@ -119,21 +118,21 @@ export function DictionaryVisualizer({ items, setItems }: DictionaryVisualizerPr
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="flex flex-1 gap-2">
-            <Input
-              placeholder="Chave..."
-              value={keyInput}
-              onChange={(e) => setKeyInput(e.target.value)}
-              className="bg-background/50"
-            />
-            <Input
-              placeholder="Valor..."
-              value={valueInput}
-              onChange={(e) => setValueInput(formatBrazilianNumber(e.target.value))}
-              onKeyDown={(e) => e.key === "Enter" && addEntry()}
-              className="bg-background/50"
-            />
-          </div>
+        <div className="grid grid-cols-2 gap-2">
+          <Input
+            placeholder="Chave..."
+            value={keyInput}
+            onChange={(e) => setKeyInput(e.target.value)}
+            className="bg-background/50"
+          />
+          <Input
+            placeholder="Valor..."
+            value={valueInput}
+            onChange={(e) => setValueInput(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && addEntry()}
+            className="bg-background/50"
+          />
+        </div>
         
         <div className="flex gap-2">
           <Button onClick={addEntry} className="flex-1 bg-dict hover:bg-dict/80 text-dict-foreground">
